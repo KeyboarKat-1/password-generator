@@ -2,6 +2,29 @@ import random
 import string
 import tkinter as tk
 from tkinter import messagebox
+import hashlib
+import requests
+
+def check_pwned(password):
+
+    sha1_password = hashlib.sha1(
+        password.encode('utf-8')
+    ).hexdigest().upper()
+
+    first5 = sha1_password[:5]
+    tail = sha1_password[5:]
+
+    url = f"https://api.pwnedpasswords.com/range/{first5}"
+
+    response = requests.get(url)
+
+    hashes = (line.split(':') for line in response.text.splitlines())
+
+    for h, count in hashes:
+        if h == tail:
+            return f"WARNING! Password found {count} times in data breaches."
+
+    return "Safe Password"
 
 # ---------------- PASSWORD GENERATOR ---------------- #
 
@@ -27,12 +50,17 @@ def generate_password():
         messagebox.showerror("Error", "Please select at least one option")
         return
 
-    password = ''.join(random.choice(characters) for _ in range(length))
-
+    password = ''.join(random.choice(characters) for _ in range(length)) 
+    
     password_entry.delete(0, tk.END)
     password_entry.insert(0, password)
 
     check_strength(password)
+    result = check_pwned(password)
+    if "WARNING" in result:
+        messagebox.showwarning("Security Warning", result)
+    else:
+        messagebox.showinfo("Security Check", result)
 
 
 # ---------------- PASSWORD STRENGTH ---------------- #

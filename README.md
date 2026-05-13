@@ -1,40 +1,40 @@
-# Password Generator
+# CyberSecure Password Generator
 
-A simple password generator built using Python and Tkinter.
+A secure password generator built using Python and Tkinter with cybersecurity-focused features like password strength checking and breached password detection using the Have I Been Pwned API.
+
+---
 
 ## Features
 
-- Generate random passwords
+- Generate secure random passwords
 - Password strength checker
-- Copy password
-- Save password to file
-- Adjustable password length
-- Modern GUI
+- Copy password to clipboard
+- Save passwords to file
+- Adjustable password length slider
+- Modern GUI using Tkinter
+- Breached password detection using API
+- Safe and warning popup messages
+
+---
 
 ## Technologies Used
 
 - Python
 - Tkinter
-
-## How to Run
-
-```bash
-python main.py
----
-
-# STEP 6 — `passwords.txt`
-
-# FILE NAME: `passwords.txt`
-
-Leave it EMPTY.
-
-Your program automatically stores passwords there.
+- Requests
+- Hashlib
+- Have I Been Pwned API
 
 ---
 
-# STEP 7 — RUN PROJECT
+## Project Structure
 
-Open terminal in VS Code:
-
-```plaintext id="yrm2f0"
-Terminal → New Terminal
+```plaintext
+password-generator/
+│
+├── main.py
+├── passwords.txt
+├── README.md
+├── screenshots/
+│   ├── safe-popup.png
+│   └── warning-popup.png
